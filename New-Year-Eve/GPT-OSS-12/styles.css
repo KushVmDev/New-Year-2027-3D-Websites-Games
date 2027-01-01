@@ -1,0 +1,91 @@
+/* Theme variables – will be swapped via JS */
+:root {
+  --bg-color: #0a0a1a;
+  --overlay-bg: rgba(255, 255, 255, 0.12);
+  --text-color: #e0e0ff;
+  --accent: #ffd700; /* Gold */
+}
+
+/* Neon Aurora theme */
+[data-theme="neon"] {
+  --bg-color: #0a001f;
+  --overlay-bg: rgba(0, 255, 255, 0.12);
+  --text-color: #a0fff0;
+  --accent: #00ffcc;
+}
+
+/* Royal Crimson theme */
+[data-theme="crimson"] {
+  --bg-color: #1a001a;
+  --overlay-bg: rgba(255, 0, 0, 0.12);
+  --text-color: #ffcccc;
+  --accent: #ff5555;
+}
+
+/* Global styles */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: system-ui, sans-serif;
+}
+
+/* Canvas occupies full viewport */
+#bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Glassmorphic overlay */
+.overlay {
+  position: absolute;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1.5rem 2rem;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+.overlay h1 { margin: 0; font-size: 2.5rem; }
+.overlay p { margin: 0.5rem 0; }
+#countdown { margin-top: 0.5rem; font-weight: 600; }
+
+/* Bottom control bar */
+.controls {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+}
+.controls button,
+.controls select,
+.controls input {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.controls input {
+  width: 12ch;
+}
+
+/* Reduce motion for users who request it */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

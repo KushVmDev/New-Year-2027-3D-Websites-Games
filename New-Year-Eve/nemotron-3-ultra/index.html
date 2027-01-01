@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D Happy New Year 2027 celebration with fireworks, music, and customizable greetings.">
+  <meta name="theme-color" content="#0a0a1a">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy New Year 2027 🎆">
+  <meta property="og:description" content="An interactive 3D celebration with fireworks, custom greetings, and multiple themes.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:url" content="https://your-domain.com/">
+
+  <title>Happy New Year 2027 🎆</title>
+
+  <!-- Import Map: pinned Three.js v0.168.0 from jsdelivr with local fallback -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Local fallback if CDN fails (injects after importmap) -->
+  <script>
+    // Inject local fallback script tag if CDN loads fail
+    window.addEventListener('error', (e) => {
+      if (e.target.src && e.target.src.includes('cdn.jsdelivr.net')) {
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = './vendor/three.module.js'; // expects local copy
+        document.head.appendChild(script);
+      }
+    }, true);
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- WebGL Canvas Container -->
+  <div id="canvas-container" aria-hidden="true"></div>
+
+  <!-- Fallback for no-WebGL / reduced-motion users -->
+  <div id="fallback" class="fallback" hidden aria-live="polite">
+    <div class="fallback-content">
+      <h1>Happy New Year 2027! 🎆</h1>
+      <p class="fallback-greeting" id="fallback-greeting"></p>
+      <div class="fallback-countdown" id="fallback-countdown" aria-live="polite"></div>
+      <style>
+        .fallback { position: fixed; inset: 0; background: radial-gradient(ellipse at center, #1a1a3a 0%, #050510 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; z-index: 100; }
+        .fallback-content { max-width: 90%; }
+        .fallback h1 { font-family: 'Segoe UI', system-ui, sans-serif; font-size: clamp(2.5rem, 10vw, 6rem); background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700); -webkit-background-clip: text; background-clip: text; color: transparent; animation: fallback-pulse 3s ease-in-out infinite; }
+        @keyframes fallback-pulse { 0%,100% { filter: drop-shadow(0 0 10px #ffd700); } 50% { filter: drop-shadow(0 0 30px #ff8c00); } }
+        .fallback-greeting { font-size: 1.25rem; color: #e8e8f0; margin: 1rem 0; opacity: 0.9; }
+        .fallback-countdown { font-family: 'SF Mono', 'Fira Code', monospace; font-size: clamp(1.5rem, 5vw, 3rem); color: #ffd700; margin-top: 1rem; }
+      </style>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Overlay UI -->
+  <header id="overlay" class="overlay" role="banner">
+    <div class="overlay-inner">
+      <h1 class="headline" id="headline">Happy New Year 2027</h1>
+      <p class="greeting" id="greeting" contenteditable="true" aria-label="Custom greeting message" data-placeholder="Click to edit your greeting…">Wishing you a year filled with wonder, code that compiles, and bugs that don't exist.</p>
+      <div class="countdown-wrap" aria-live="polite" aria-atomic="true">
+        <span class="countdown-label">Time until midnight:</span>
+        <time class="countdown" id="countdown" datetime="2027-01-01T00:00:00">00:00:00</time>
+        <label class="countdown-toggle" title="Toggle countdown visibility">
+          <input type="checkbox" id="countdown-toggle" checked aria-label="Show countdown">
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Countdown</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bottom Control Bar -->
+  <footer id="controls" class="controls" role="region" aria-label="Celebration controls">
+    <div class="controls-left">
+      <button id="btn-finale" class="btn btn-primary" aria-label="Launch finale fireworks volley" title="Finale (Space)">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <span class="btn-text">Finale</span>
+        <kbd class="btn-hint" aria-hidden="true">Space</kbd>
+      </button>
+    </div>
+
+    <div class="controls-center">
+      <button id="btn-sound" class="btn btn-ghost" aria-label="Toggle sound effects" aria-pressed="false" title="Sound (M)">
+        <svg class="btn-icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <svg class="btn-icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z"/></svg>
+        <span class="btn-text">Sound</span>
+        <kbd class="btn-hint" aria-hidden="true">M</kbd>
+      </button>
+
+      <div class="theme-selector" role="group" aria-label="Color theme">
+        <button class="theme-btn" data-theme="midnight-gold" aria-pressed="true" title="Midnight Gold">
+          <span class="theme-swatch" style="--swatch-1:#0a0a1a; --swatch-2:#1a1a3a; --swatch-3:#ffd700; --swatch-4:#ff8c00;"></span>
+        </button>
+        <button class="theme-btn" data-theme="neon-aurora" aria-pressed="false" title="Neon Aurora">
+          <span class="theme-swatch" style="--swatch-1:#050515; --swatch-2:#0a1a2a; --swatch-3:#00ffcc; --swatch-4:#aa00ff;"></span>
+        </button>
+        <button class="theme-btn" data-theme="royal-crimson" aria-pressed="false" title="Royal Crimson">
+          <span class="theme-swatch" style="--swatch-1:#1a050a; --swatch-2:#2a0a15; --swatch-3:#ff3366; --swatch-4:#ffcc00;"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="controls-right">
+      <div class="message-input-wrap">
+        <label for="custom-message" class="visually-hidden">Custom celebration message</label>
+        <input type="text" id="custom-message" class="message-input" placeholder="Your message appears here…" maxlength="80" aria-label="Custom message">
+        <button id="btn-apply-message" class="btn btn-sm" aria-label="Apply custom message">Set</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Keyboard hint overlay (shows on first tab) -->
+  <div id="keyboard-hint" class="keyboard-hint" hidden aria-live="polite">
+    <kbd>Space</kbd> Finale &nbsp; <kbd>M</kbd> Sound &nbsp; <kbd>←/→</kbd> Theme &nbsp; <kbd>Tab</kbd> Navigate
+  </div>
+
+  <!-- Main Application Module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

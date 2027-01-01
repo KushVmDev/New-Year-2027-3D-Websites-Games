@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-gold">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#04050c" />
+  <meta name="description" content="An interactive 3D Happy New Year 2027 celebration — sculpted metallic numerals, clickable fireworks and synthesized sound." />
+  <title>Happy New Year 2027 · Interactive 3D Fireworks</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- three.js is the only external dependency (CDN). The import map keeps the
+       addon paths tidy so app.js can import "three/addons/..." directly. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <!-- WebGL canvas: full viewport, sits behind the UI -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Soft vignette purely for depth; never intercepts pointer events -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============================ UI OVERLAY ============================ -->
+  <div class="ui">
+
+    <header class="hero">
+      <p class="eyebrow">New Year&rsquo;s Eve &middot; 31 December 2026</p>
+      <h1 class="headline">
+        <span class="headline-line">Happy New Year</span>
+        <span class="headline-year">2027</span>
+      </h1>
+      <p class="greeting" id="greeting">
+        May your 2027 be luminous &mdash; every spark a wish granted.
+      </p>
+
+      <!-- Optional countdown / celebration indicator (toggled from the dock) -->
+      <div class="countdown glass" id="countdown" hidden>
+        <div class="cd-grid" id="cd-clock">
+          <div class="cd-cell"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-minutes">00</span><span class="cd-label">Min</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-seconds">00</span><span class="cd-label">Sec</span></div>
+        </div>
+        <p class="cd-now" id="cd-now" hidden>&#127881; The new year is here.</p>
+      </div>
+    </header>
+
+    <footer class="dock glass" role="group" aria-label="Celebration controls">
+
+      <button class="btn btn-accent" id="btn-finale" type="button">
+        <span class="btn-icon" aria-hidden="true">&#127878;</span>
+        <span class="btn-label">Launch Finale</span>
+      </button>
+
+      <button class="btn" id="btn-sound" type="button" aria-pressed="false">
+        <span class="btn-icon" id="sound-icon" aria-hidden="true">&#128263;</span>
+        <span class="btn-label">Sound</span>
+      </button>
+
+      <button class="btn" id="btn-countdown" type="button" aria-pressed="false">
+        <span class="btn-icon" aria-hidden="true">&#9203;</span>
+        <span class="btn-label">Countdown</span>
+      </button>
+
+      <div class="theme-group" role="radiogroup" aria-label="Colour theme">
+        <button class="theme-dot" data-theme-btn="midnight-gold" role="radio" aria-checked="true"
+                aria-label="Midnight Gold theme" title="Midnight Gold"></button>
+        <button class="theme-dot" data-theme-btn="neon-aurora" role="radio" aria-checked="false"
+                aria-label="Neon Aurora theme" title="Neon Aurora"></button>
+        <button class="theme-dot" data-theme-btn="royal-crimson" role="radio" aria-checked="false"
+                aria-label="Royal Crimson theme" title="Royal Crimson"></button>
+      </div>
+
+      <label class="message-field">
+        <span class="sr-only">Custom greeting message</span>
+        <input id="message-input" type="text" maxlength="64" placeholder="Write your own greeting&hellip;"
+               autocomplete="off" spellcheck="false" enterkeyhint="done" />
+      </label>
+
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript glass">
+      <h1>Happy New Year 2027</h1>
+      <p>This celebration needs JavaScript and WebGL enabled to run.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- UI Overlay -->
+    <div id="overlay">
+        <div class="glass-panel">
+            <h1 id="main-title">Happy New Year <span>2027</span></h1>
+            <p id="greeting">Wishing you a year of light, joy, and infinite possibilities!</p>
+        </div>
+    </div>
+
+    <!-- Control Bar -->
+    <div id="controls">
+        <div class="control-group">
+            <button id="btn-finale" class="glass-btn">🚀 Launch Finale</button>
+            <button id="btn-sound" class="glass-btn">🔇 Sound Off</button>
+        </div>
+        
+        <div class="control-group">
+            <select id="theme-select" class="glass-input">
+                <option value="gold">Midnight Gold</option>
+                <option value="aurora">Neon Aurora</option>
+                <option value="crimson">Royal Crimson</option>
+            </select>
+            <input type="text" id="custom-msg" class="glass-input" placeholder="Type a custom wish...">
+        </div>
+    </div>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

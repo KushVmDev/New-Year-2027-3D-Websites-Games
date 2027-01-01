@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="A little golden light for the year ahead. Happy New Year 2027.">
+  <title>Happy New Year 2027</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #080e1b;
+      --ink: #f5f0e6;
+      --muted: #b9bfcc;
+      --gold: #e8c98d;
+      --gold-bright: #f7dda7;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --page-pad: clamp(1.25rem, 5vw, 4.5rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      min-height: 100%;
+      background: var(--night);
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(41, 69, 101, .22), transparent 42%),
+        linear-gradient(180deg, #080e1b 0%, #101a2b 58%, #101827 100%);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .scene {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      overflow: hidden;
+      padding: max(1.5rem, env(safe-area-inset-top)) var(--page-pad) max(1.25rem, env(safe-area-inset-bottom));
+    }
+
+    .scene::before {
+      position: absolute;
+      z-index: -3;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 72%, rgba(212, 165, 96, .13), transparent 32%),
+        radial-gradient(ellipse at 50% 100%, rgba(35, 64, 91, .48), transparent 55%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .stars,
+    .stars::before,
+    .stars::after {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stars {
+      opacity: .55;
+      background-image:
+        radial-gradient(1px 1px at 11% 19%, rgba(255,255,255,.82) 50%, transparent 100%),
+        radial-gradient(1px 1px at 22% 42%, rgba(255,255,255,.62) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 34% 13%, rgba(255,255,255,.76) 50%, transparent 100%),
+        radial-gradient(1px 1px at 48% 31%, rgba(255,255,255,.58) 50%, transparent 100%),
+        radial-gradient(1px 1px at 62% 16%, rgba(255,255,255,.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 75% 38%, rgba(255,255,255,.64) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 22%, rgba(255,255,255,.74) 50%, transparent 100%),
+        radial-gradient(1px 1px at 93% 53%, rgba(255,255,255,.58) 50%, transparent 100%);
+      animation: star-drift 38s ease-in-out infinite alternate;
+    }
+
+    .stars::before {
+      opacity: .48;
+      background-image:
+        radial-gradient(1px 1px at 7% 58%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 28% 7%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 57% 49%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 69% 7%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 82% 61%, #fff 50%, transparent 100%);
+      content: "";
+    }
+
+    .horizon-glow {
+      position: absolute;
+      z-index: -2;
+      right: -15%;
+      bottom: 10%;
+      left: -15%;
+      height: 35%;
+      background: radial-gradient(ellipse at center, rgba(223, 177, 111, .11), transparent 67%);
+      pointer-events: none;
+    }
+
+    .city {
+      position: absolute;
+      z-index: -1;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: clamp(5.5rem, 17vh, 10rem);
+      opacity: .76;
+      background:
+        linear-gradient(to top, #080d17 0 72%, transparent 72%) 0 0 / 9% 100% repeat-x;
+      -webkit-mask-image:
+        linear-gradient(to top, #000 0%, #000 74%, transparent 100%);
+      mask-image:
+        linear-gradient(to top, #000 0%, #000 74%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .city::before {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 100%;
+      background:
+        linear-gradient(to top, #080d17 0 62%, transparent 62%) 2% 0 / 7% 100%,
+        linear-gradient(to top, #080d17 0 82%, transparent 82%) 13% 0 / 5% 100%,
+        linear-gradient(to top, #080d17 0 69%, transparent 69%) 21% 0 / 9% 100%,
+        linear-gradient(to top, #080d17 0 91%, transparent 91%) 34% 0 / 6% 100%,
+        linear-gradient(to top, #080d17 0 74%, transparent 74%) 44% 0 / 8% 100%,
+        linear-gradient(to top, #080d17 0 86%, transparent 86%) 57% 0 / 7% 100%,
+        linear-gradient(to top, #080d17 0 67%, transparent 67%) 69% 0 / 9% 100%,
+        linear-gradient(to top, #080d17 0 84%, transparent 84%) 83% 0 / 6% 100%,
+        linear-gradient(to top, #080d17 0 72%, transparent 72%) 94% 0 / 8% 100%;
+      content: "";
+    }
+
+    .city::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(232, 201, 141, .2), transparent);
+      content: "";
+    }
+
+    .topline,
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: rgba(235, 231, 220, .72);
+      font-size: .69rem;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .topline {
+      min-height: 2rem;
+    }
+
+    .topline .mark {
+      color: var(--gold);
+      font-size: .72rem;
+      letter-spacing: .22em;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: min(100%, 56rem);
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      padding: clamp(3rem, 8vh, 6rem) 0 clamp(4rem, 10vh, 7.5rem);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      margin: 0 0 1.55rem;
+      color: var(--gold-bright);
+      font-size: clamp(.65rem, 1.4vw, .75rem);
+      font-weight: 500;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      width: 1.6rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 201, 141, .76));
+      content: "";
+    }
+
+    .eyebrow::after {
+      transform: rotate(180deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.65rem, 7.6vw, 6.15rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      display: block;
+      color: #f3ead9;
+    }
+
+    .year {
+      position: relative;
+      display: inline-block;
+      margin: .12em 0 .22em;
+      color: transparent;
+      background: linear-gradient(180deg, #fff3d6 0%, #e8c98d 52%, #b98a50 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      font-family: var(--serif);
+      font-size: clamp(5.2rem, 16vw, 12rem);
+      font-weight: 400;
+      letter-spacing: .035em;
+      line-height: .9;
+      filter: drop-shadow(0 5px 32px rgba(221, 177, 111, .13));
+    }
+
+    .year::after {
+      position: absolute;
+      right: 8%;
+      bottom: -.17em;
+      left: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 201, 141, .68), transparent);
+      content: "";
+    }
+
+    .recipient {
+      margin: .5rem 0 .7rem;
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .message {
+      max-width: 34rem;
+      margin: 0;
+      color: #c7cbd2;
+      font-size: clamp(.92rem, 1.6vw, 1.05rem);
+      line-height: 1.8;
+      text-wrap: balance;
+    }
+
+    .countdown-wrap {
+      width: min(100%, 31rem);
+      margin: clamp(2rem, 5vh, 3rem) 0 1.9rem;
+    }
+
+    .countdown-label {
+      margin: 0 0 .9rem;
+      color: rgba(215, 217, 220, .64);
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(.55rem, 2vw, 1.35rem);
+    }
+
+    .time-unit {
+      min-width: 0;
+    }
+
+    .time-value {
+      display: block;
+      color: #f4ead8;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 5vw, 2.55rem);
+      line-height: 1.1;
+    }
+
+    .time-name {
+      display: block;
+      margin-top: .4rem;
+      color: rgba(198, 203, 212, .7);
+      font-size: .61rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .countdown-complete {
+      min-height: 3.2rem;
+      display: grid;
+      place-items: center;
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+
+    .celebrate {
+      position: relative;
+      min-height: 3.25rem;
+      padding: .85rem 1.8rem;
+      border: 1px solid rgba(232, 201, 141, .72);
+      border-radius: 999px;
+      color: #17130d;
+      background: linear-gradient(135deg, #f4ddb0, #d9b576);
+      box-shadow: 0 0 0 5px rgba(232, 201, 141, .055), 0 10px 32px rgba(0, 0, 0, .22);
+      cursor: pointer;
+      font-size: .76rem;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .celebrate:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #ffebc4, #e5c58b);
+      box-shadow: 0 0 0 6px rgba(232, 201, 141, .09), 0 13px 34px rgba(0, 0, 0, .28);
+    }
+
+    .celebrate:active {
+      transform: translateY(1px) scale(.99);
+    }
+
+    .celebrate:focus-visible {
+      outline: 3px solid #fff5db;
+      outline-offset: 5px;
+    }
+
+    .celebration-status {
+      min-height: 1.25rem;
+      margin: .75rem 0 0;
+      color: rgba(244, 234, 216, .78);
+      font-size: .78rem;
+    }
+
+    .footer {
+      min-height: 2rem;
+      color: rgba(220, 222, 226, .55);
+      font-size: .61rem;
+      letter-spacing: .14em;
+    }
+
+    .footer .footer-star {
+      color: rgba(232, 201, 141, .75);
+      font-size: .9rem;
+    }
+
+    #fireworks {
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes star-drift {
+      from { transform: translate3d(0, 0, 0); opacity: .42; }
+      to { transform: translate3d(0, -9px, 0); opacity: .68; }
+    }
+
+    @media (max-width: 480px) {
+      .scene {
+        padding-right: max(1.1rem, env(safe-area-inset-right));
+        padding-left: max(1.1rem, env(safe-area-inset-left));
+      }
+
+      .topline,
+      .footer {
+        font-size: .56rem;
+        letter-spacing: .12em;
+      }
+
+      main {
+        padding-top: 3.5rem;
+        padding-bottom: 4rem;
+      }
+
+      .eyebrow {
+        margin-bottom: 1.25rem;
+      }
+
+      .countdown-wrap {
+        margin-top: 1.75rem;
+      }
+
+      .time-name {
+        font-size: .55rem;
+        letter-spacing: .1em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .celebrate:hover,
+      .celebrate:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="horizon-glow" aria-hidden="true"></div>
+    <div class="city" aria-hidden="true"></div>
+
+    <header class="topline" aria-label="New Year's Eve 2027">
+      <span class="mark">A new beginning</span>
+      <span>December 31 · 2027</span>
+    </header>
+
+    <main>
+      <p class="eyebrow">The year ahead starts here</p>
+      <h1><span>Happy New</span></h1>
+      <div class="year" aria-label="2027">2027</div>
+
+      <!-- The recipient name is set by the RECIPIENT constant in the script below. -->
+      <p class="recipient" id="recipient">For you</p>
+      <p class="message">May the year ahead bring bright beginnings, meaningful moments, and more reasons to feel hopeful.</p>
+
+      <section class="countdown-wrap" aria-label="Countdown to January 1, 2028">
+        <p class="countdown-label">Until the next beginning</p>
+        <div class="countdown" id="countdown" aria-label="Time remaining">
+          <div class="time-unit"><span class="time-value">—</span><span class="time-name">Days</span></div>
+          <div class="time-unit"><span class="time-value">—</span><span class="time-name">Hours</span></div>
+          <div class="time-unit"><span class="time-value">—</span><span class="time-name">Minutes</span></div>
+          <div class="time-unit"><span class="time-value">—</span><span class="time-name">Seconds</span></div>
+        </div>
+        <div class="countdown-complete" id="countdownComplete" hidden>Here’s to a bright new year.</div>
+        <noscript><p class="countdown-label">The countdown is ready when JavaScript is enabled.</p></noscript>
+      </section>
+
+      <button class="celebrate" id="celebrateButton" type="button">Celebrate</button>
+      <p class="celebration-status" id="celebrationStatus" aria-live="polite"></p>
+    </main>
+
+    <footer class="footer">
+      <span>Make room for wonder.</span>
+      <span class="footer-star" aria-hidden="true">✦</span>
+      <span>Here’s to what’s next</span>
+    </footer>
+  </div>
+
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Edit this value to personalize the greeting, for example: "For Morgan".
+      const RECIPIENT = "For you";
+
+      const recipient = document.getElementById("recipient");
+      const countdown = document.getElementById("countdown");
+      const countdownComplete = document.getElementById("countdownComplete");
+      const celebrateButton = document.getElementById("celebrateButton");
+      const status = document.getElementById("celebrationStatus");
+      const canvas = document.getElementById("fireworks");
+
+      recipient.textContent = RECIPIENT;
+
+      const timeValues = Array.from(countdown.querySelectorAll(".time-value"));
+      const targetDate = new Date(2028, 0, 1, 0, 0, 0, 0).getTime();
+      let countdownTimer = null;
+
+      function updateCountdown() {
+        const remaining = targetDate - Date.now();
+
+        if (remaining <= 0) {
+          countdown.hidden = true;
+          countdownComplete.hidden = false;
+          if (countdownTimer !== null) {
+            window.clearInterval(countdownTimer);
+            countdownTimer = null;
+          }
+          return;
+        }
+
+        const secondsTotal = Math.floor(remaining / 1000);
+        const days = Math.floor(secondsTotal / 86400);
+        const hours = Math.floor((secondsTotal % 86400) / 3600);
+        const minutes = Math.floor((secondsTotal % 3600) / 60);
+        const seconds = secondsTotal % 60;
+
+        [days, hours, minutes, seconds].forEach((value, index) => {
+          timeValues[index].textContent = String(value).padStart(2, "0");
+        });
+      }
+
+      updateCountdown();
+      if (!countdown.hidden) {
+        countdownTimer = window.setInterval(updateCountdown, 1000);
+      }
+
+      const context = canvas && typeof canvas.getContext === "function"
+        ? canvas.getContext("2d")
+        : null;
+      const reducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let particles = [];
+      let frameId = null;
+      let effectTimeout = null;
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+
+      function resizeCanvas() {
+        if (!context) return;
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      function stopEffect() {
+        if (frameId !== null) {
+          window.cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+        if (effectTimeout !== null) {
+          window.clearTimeout(effectTimeout);
+          effectTimeout = null;
+        }
+        particles = [];
+        if (context) {
+          context.clearRect(0, 0, width, height);
+        }
+      }
+
+      function launchBurst(x, y, count) {
+        const colors = ["#f7dda7", "#e8c98d", "#f4efe4", "#9fc3df"];
+        for (let i = 0; i < count; i += 1) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.16;
+          const speed = 1.1 + Math.random() * 2.5;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 52 + Math.random() * 25,
+            maxLife: 77,
+            size: 1 + Math.random() * 1.7,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function animate() {
+        if (!context) {
+          stopEffect();
+          return;
+        }
+
+        context.clearRect(0, 0, width, height);
+        particles = particles.filter((particle) => particle.life > 0);
+
+        for (const particle of particles) {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += 0.018;
+          particle.vx *= 0.991;
+          particle.vy *= 0.991;
+          particle.life -= 1;
+
+          context.globalAlpha = Math.max(0, particle.life / particle.maxLife);
+          context.fillStyle = particle.color;
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        context.globalAlpha = 1;
+
+        if (particles.length > 0) {
+          frameId = window.requestAnimationFrame(animate);
+        } else {
+          frameId = null;
+          context.clearRect(0, 0, width, height);
+        }
+      }
+
+      if (context) {
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+      }
+
+      celebrateButton.addEventListener("click", () => {
+        stopEffect();
+
+        if (reducedMotion || !context) {
+          status.textContent = "A bright beginning to the year ahead.";
+          celebrateButton.setAttribute("aria-label", "Celebrate — a bright beginning to the year ahead");
+          effectTimeout = window.setTimeout(() => {
+            status.textContent = "";
+            celebrateButton.setAttribute("aria-label", "Celebrate");
+            effectTimeout = null;
+          }, 2600);
+          return;
+        }
+
+        status.textContent = "Wishing you a year full of bright moments.";
+        const safeWidth = Math.max(width, 320);
+        launchBurst(safeWidth * 0.28, height * 0.28, 34);
+        launchBurst(safeWidth * 0.72, height * 0.24, 38);
+        launchBurst(safeWidth * 0.5, height * 0.39, 30);
+        frameId = window.requestAnimationFrame(animate);
+
+        effectTimeout = window.setTimeout(() => {
+          stopEffect();
+          status.textContent = "";
+        }, 2200);
+      });
+    })();
+  </script>
+</body>
+</html>

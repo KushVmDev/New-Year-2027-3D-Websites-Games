@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 | 3D Interactive Celebration</title>
+  <meta name="description" content="Interactive 3D Happy New Year 2027 fireworks celebration powered by Three.js and Web Audio synthesis." />
+  
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Three.js UMD Build via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body data-theme="gold">
+  <!-- 3D Canvas Container -->
+  <div id="webgl-container"></div>
+
+  <!-- Ambient Radial Glow Vignette -->
+  <div class="sky-vignette"></div>
+
+  <!-- Header Overlay -->
+  <header class="glass-panel header-panel">
+    <div class="badge">NEW YEAR'S EVE</div>
+    <h1 id="headline">WELCOME 2027</h1>
+    <p id="subheading" class="subheading">May this year sparkle with joy, courage, and endless horizons.</p>
+
+    <!-- Live Countdown / Celebration Banner -->
+    <div class="countdown-wrapper" id="countdown-card">
+      <div class="timer-segment">
+        <span class="timer-val" id="days">00</span>
+        <span class="timer-lbl">DAYS</span>
+      </div>
+      <div class="timer-sep">:</div>
+      <div class="timer-segment">
+        <span class="timer-val" id="hours">00</span>
+        <span class="timer-lbl">HOURS</span>
+      </div>
+      <div class="timer-sep">:</div>
+      <div class="timer-segment">
+        <span class="timer-val" id="minutes">00</span>
+        <span class="timer-lbl">MIN</span>
+      </div>
+      <div class="timer-sep">:</div>
+      <div class="timer-segment">
+        <span class="timer-val" id="seconds">00</span>
+        <span class="timer-lbl">SEC</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Prompt Hint -->
+  <div class="tap-hint" id="tap-hint">Click or Tap anywhere to launch fireworks</div>
+
+  <!-- Compact Control Bar -->
+  <footer class="glass-panel control-bar">
+    <div class="control-group">
+      <button id="btn-finale" class="btn primary-btn" title="Launch a grand volley of fireworks">
+        <span class="btn-icon">🎆</span>
+        <span class="btn-text">Launch Finale</span>
+      </button>
+
+      <button id="btn-sound" class="btn icon-btn" aria-label="Toggle synthesized fireworks sound">
+        <span id="sound-icon">🔇</span>
+        <span id="sound-label" class="btn-label">Muted</span>
+      </button>
+    </div>
+
+    <div class="control-group">
+      <div class="select-wrapper">
+        <label for="theme-select" class="visually-hidden">Color Theme</label>
+        <select id="theme-select" class="theme-dropdown" aria-label="Select Color Theme">
+          <option value="gold">Midnight Gold</option>
+          <option value="aurora">Neon Aurora</option>
+          <option value="crimson">Royal Crimson</option>
+        </select>
+      </div>
+
+      <div class="input-wrapper">
+        <input 
+          type="text" 
+          id="custom-greeting" 
+          maxlength="60" 
+          placeholder="Personalize your greeting..." 
+          aria-label="Custom greeting message"
+        />
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

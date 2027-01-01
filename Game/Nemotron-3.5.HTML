@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resolution Defender 2027</title>
+<style>
+:root {
+  --bg: #050a14;
+  --panel: rgba(12, 24, 48, 0.82);
+  --border: rgba(0, 255, 204, 0.35);
+  --green: #00ff88;
+  --cyan: #00ccff;
+  --magenta: #ff00ff;
+  --red: #ff3333;
+  --yellow: #ffcc00;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 1;
+}
+
+#ui-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.screen {
+  pointer-events: auto;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  max-width: 420px;
+  width: 90vw;
+  animation: fadeIn 0.3s ease;
+}
+
+.screen.hidden { display: none; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  text-shadow: 0 0 14px var(--cyan);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--green);
+  text-shadow: 0 0 12px var(--green);
+}
+
+p {
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.controls {
+  margin: 1rem 0 1.5rem;
+  text-align: left;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  line-height: 1.7;
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+}
+
+.controls strong { color: var(--yellow); }
+
+button {
+  pointer-events: auto;
+  background: transparent;
+  border: 2px solid var(--green);
+  color: var(--green);
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: all 0.15s ease;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+button:hover {
+  background: var(--green);
+  color: #01140a;
+  box-shadow: 0 0 24px var(--green);
+}
+
+button:active { transform: scale(0.96); }
+
+button.secondary {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+button.secondary:hover {
+  background: var(--cyan);
+  color: #001a22;
+  box-shadow: 0 0 24px var(--cyan);
+}
+
+button.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+button.danger:hover {
+  background: var(--red);
+  color: #1a0000;
+  box-shadow: 0 0 24px var(--red);
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 20;
+}
+#hud.hidden { display: none; }
+
+.hud-box {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+#health-container {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.health-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 130px;
+}
+
+.health-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+  display: flex;
+  justify-content: space-between;
+}
+
+.health-value { font-variant-numeric: tabular-nums; }
+
+.health-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.health-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+#fill-fitness { background: var(--green); box-shadow: 0 0 12px var(--green); }
+#fill-savings { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+#fill-sleep { background: var(--magenta); box-shadow: 0 0 12px var(--magenta); }
+
+/* Crosshair */
+#crosshair, #crosshair-center {
+  position: absolute;
+  inset: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 15;
+}
+#crosshair {
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(0, 255, 136, 0.55);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+#crosshair-center {
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+/* Screen flash */
+#damage-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 0, 0, 0);
+  pointer-events: none;
+  z-index: 25;
+  transition: background 0.12s linear;
+}
+
+/* Floating world labels */
+.world-label {
+  position: absolute;
+  pointer-events: none;
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+  transform: translate(-50%, -110%);
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  z-index: 18;
+}
+
+/* Wave message */
+#msg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  color: var(--green);
+  text-shadow: 0 0 24px var(--green);
+  z-index: 17;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#msg.visible { opacity: 1; }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  h1 { font-size: 1.4rem; letter-spacing: 4px; }
+  h2 { font-size: 1.1rem; }
+  .screen { padding: 1.75rem 1.25rem; }
+  button { width: 100%; padding: 1rem; font-size: 0.9rem; }
+  #hud { top: 0.5rem; left: 0.5rem; right: 0.5rem; font-size: 0.8rem; gap: 0.5rem; }
+  .health-block { min-width: 110px; }
+  #msg { font-size: 1.2rem; letter-spacing: 3px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Canvas -->
+<canvas id="game-canvas"></canvas>
+
+<!-- Crosshair & flash -->
+<div id="crosshair"></div>
+<div id="crosshair-center"></div>
+<div id="damage-flash"></div>
+<div id="msg"></div>
+
+<!-- UI layer -->
+<div id="ui-layer">
+
+  <!-- Start screen -->
+  <div id="start-screen" class="screen active">
+    <h1>Resolution Defender</h1>
+    <p>It is January 1, 2027. Your resolutions are under attack. Keep them glowing.</p>
+    <div class="controls">
+      <strong>Aim:</strong> Move your mouse (or drag on mobile)<br>
+      <strong>Fire:</strong> Click / tap, or press <strong>Space</strong><br>
+      <strong>Pause:</strong> Press <strong>Escape</strong>
+    </div>
+    <button id="btn-start">Start Defending</button>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-box" id="wave-display">Wave: 1</div>
+    <div class="hud-box" id="score-display">Score: 0</div>
+    <div id="health-container">
+      <div class="health-block">
+        <div class="health-label">Fitness <span class="health-value" id="val-fitness">100</span></div>
+        <div class="health-bar"><div class="health-fill" id="fill-fitness" style="width:100%"></div></div>
+      </div>
+      <div class="health-block">
+        <div class="health-label">Savings <span class="health-value" id="val-savings">100</span></div>
+        <div class="health-bar"><div class="health-fill" id="fill-savings" style="width:100%"></div></div>
+      </div>
+      <div class="health-block">
+        <div class="health-label">Sleep <span class="health-value" id="val-sleep">100</span></div>
+        <div class="health-bar"><div class="health-fill" id="fill-sleep" style="width:100%"></div></div>
+      </div>
+    </div>
+    <button id="btn-pause">Pause</button>
+    <button id="btn-mute" class="secondary">Sound: On</button>
+  </div>
+
+  <!-- Pause screen -->
+  <div id="pause-screen" class="screen hidden">
+    <h2>Paused</h2>
+    <button id="btn-resume">Resume</button>
+    <button id="btn-restart-pause" class="secondary">Restart</button>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="gameover" class="screen hidden">
+    <h2 style="color: var(--red); text-shadow: 0 0 20px var(--red);">Resolutions Broken</h2>
+    <p id="final-score">Final Score: 0</p>
+    <button id="btn-restart">Try Again</button>
+  </div>
+
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ============================================================
+// AUDIO (Web Audio API — no autoplay, started on first click)
+// ============================================================
+const AUDIO = {
+  enabled: true,
+  ctx: null,
+
+  init() {
+    if (this.ctx) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    this.ctx = new Ctx();
+  },
+
+  resume() {
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+
+  play(type) {
+    if (!this.enabled || !this.ctx) return;
+    const t = this.ctx.currentTime;
+
+    const makeOsc = (freq, kind, dur, vol = 0.12) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.type = kind;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.start(t);
+      osc.stop(t + dur);
+      return { osc, gain };
+    };
+
+    if (type === 'shoot') {
+      makeOsc(900, 'square', 0.08, 0.08);
+      makeOsc(1400, 'square', 0.08, 0.06);
+    } else if (type === 'hit') {
+      makeOsc(600, 'sine', 0.12, 0.15);
+    } else if (type === 'explode') {
+      makeOsc(120, 'sawtooth', 0.3, 0.18);
+      makeOsc(60, 'sawtooth', 0.35, 0.12);
+    } else if (type === 'crystal') {
+      makeOsc(220, 'sawtooth', 0.4, 0.2);
+    } else if (type === 'wave') {
+      [340, 420, 520, 660].forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, t + i * 0.09);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.45, t + i * 0.09 + 0.25);
+        gain.gain.setValueAtTime(0.1, t + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.09 + 0.25);
+        osc.start(t + i * 0.09);
+        osc.stop(t + i * 0.09 + 0.25);
+      });
+    } else if (type === 'gameover') {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain); gain.connect(this.ctx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, t);
+      osc.frequency.linearRampToValueAtTime(40, t + 1.2);
+      gain.gain.setValueAtTime(0.2, t);
+      gain.gain.linearRampToValueAtTime(0.001, t + 1.2);
+      osc.start(t); osc.stop(t + 1.2);
+    } else if (type === 'confetti') {
+      makeOsc(800, 'square', 0.1, 0.07);
+      setTimeout(() => makeOsc(1100, 'square', 0.1, 0.07), 80);
+      setTimeout(() => makeOsc(1400, 'square', 0.1, 0.07), 160);
+    }
+  }
+};
+
+// ============================================================
+// THREE.JS SCENE SETUP
+// ============================================================
+const canvas = document.getElementById('game-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050a14); // midnight blue
+scene.fog = new THREE.FogExp2(0x050a14, 0.05);
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 9, 13);
+camera.lookAt(0, 0, 0);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
+scene.add(ambientLight);
+
+const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+dirLight.position.set(6, 12, 6);
+scene.add(dirLight);
+
+// Neon accent light that pulses
+const neonLight = new THREE.PointLight(0x00ff88, 1.5, 20);
+neonLight.position.set(0, 4, 0);
+scene.add(neonLight);
+
+// Floor arena
+const floorGeo = new THREE.PlaneGeometry(24, 24);
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x0b1424, roughness: 0.8, metalness: 0.2 });
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+
+// Grid helper for depth perception
+const grid = new THREE.GridHelper(24, 24, 0x00ccff, 0x111111);
+grid.position.y = 0.01;
+scene.add(grid);
+
+// Neon ring around arena
+const ringGeo = new THREE.RingGeometry(7.6, 8.2, 64);
+const ringMat = new THREE.MeshBasicMaterial({ color: 0x00ff88, side: THREE.DoubleSide, transparent: true, opacity: 0.18 });
+const ring = new THREE.Mesh(ringGeo, ringMat);
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.02;
+scene.add(ring);
+
+// ============================================================
+// CRYSTALS (Fitness, Savings, Sleep)
+// ============================================================
+const crystals = [];
+const crystalData = [
+  { name: 'Fitness', color: 0x00ff88, angle: 0, fillId: 'fill-fitness', valId: 'val-fitness' },
+  { name: 'Savings', color: 0x00ccff, angle: (Math.PI * 2) / 3, fillId: 'fill-savings', valId: 'val-savings' },
+  { name: 'Sleep', color: 0xff00ff, angle: (Math.PI * 4) / 3, fillId: 'fill-sleep', valId: 'val-sleep' }
+];
+
+const CRYSTAL_RADIUS = 7;
+
+crystalData.forEach((data, i) => {
+  const group = new THREE.Group();
+  const x = Math.cos(data.angle) * CRYSTAL_RADIUS;
+  const z = Math.sin(data.angle) * CRYSTAL_RADIUS;
+  group.position.set(x, 1.6, z);
+
+  // Base pedestal
+  const baseGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.5, 14);
+  const baseMat = new THREE.MeshStandardMaterial({ color: 0x161a24, emissive: data.color, emissiveIntensity: 0.35 });
+  const base = new THREE.Mesh(baseGeo, baseMat);
+  group.add(base);
+
+  // Crystal
+  const geo = new THREE.IcosahedronGeometry(0.62, 2);
+  const mat = new THREE.MeshStandardMaterial({
+    color: data.color,
+    emissive: data.color,
+    emissiveIntensity: 2.5,
+    roughness: 0.15,
+    metalness: 0.6
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.y = 0.85;
+  group.add(mesh);
+
+  // Inner glow light
+  const light = new THREE.PointLight(data.color, 2.5, 9);
+  light.position.set(0, 0.85, 0);
+  group.add(light);
+
+  scene.add(group);
+
+  // HTML health label above crystal
+  const label = document.createElement('div');
+  label.className = 'world-label';
+  label.style.borderColor = `rgba(${data.color >> 16 & 255},${data.color >> 8 & 255},${data.color & 255},0.5)`;
+  label.textContent = data.name;
+  document.getElementById('ui-layer').appendChild(label);
+
+  crystals.push({
+    group,
+    mesh,
+    base,
+    light,
+    data,
+    health: 100,
+    maxHealth: 100,
+    label
+  });
+});
+
+// ============================================================
+// TURRET (player aim origin)
+// ============================================================
+const turret = new THREE.Group();
+turret.position.set(0, 0.5, 0);
+
+const turretBase = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.55, 0.55, 0.35, 18),
+  new THREE.MeshStandardMaterial({ color: 0x111111 })
+);
+turret.add(turretBase);
+
+const turretNeck = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.14, 0.14, 0.55, 12),
+  new THREE.MeshStandardMaterial({ color: 0x00ff88 })
+);
+turretNeck.position.y = 0.45;
+turret.add(turretNeck);
+
+const turretHead = new THREE.Mesh(
+  new THREE.ConeGeometry(0.32, 0.75, 12),
+  new THREE.MeshStandardMaterial({ color: 0x00ccff })
+);
+turretHead.position.y = 0.95;
+turretHead.rotation.x = -Math.PI / 2;
+turret.add(turretHead);
+
+scene.add(turret);
+
+// ============================================================
+// GAME STATE
+// ============================================================
+const state = {
+  wave: 0,
+  score: 0,
+  gameOver: false,
+  paused: false,
+  waveActive: false,
+  waveClearTimer: 0,
+  waveClearDelay: 3,
+  spawnTimer: 0,
+  spawnInterval: 1.4,
+  enemiesToSpawn: 0,
+  enemiesSpawned: 0,
+  enemies: [],
+  projectiles: [],
+  particles: []
+};
+
+const enemyTypes = [
+  { id: 'doomscroll', label: 'Doomscrolling', color: 0x8800ff, shape: 'phone', baseSpeed: 2.6, baseHp: 18, damage: 12, score: 10 },
+  { id: 'junkfood', label: 'Junk Food', color: 0xffcc00, shape: 'donut', baseSpeed: 3.2, baseHp: 14, damage: 8, score: 15 },
+  { id: 'snooze', label: 'Snooze Button', color: 0xff3333, shape: 'button', baseSpeed: 2.0, baseHp: 30, damage: 22, score: 20 }
+];
+
+// ============================================================
+// UI HELPERS
+// ============================================================
+const els = {
+  start: document.getElementById('start-screen'),
+  hud: document.getElementById('hud'),
+  pause: document.getElementById('pause-screen'),
+  gameover: document.getElementById('gameover'),
+  wave: document.getElementById('wave-display'),
+  score: document.getElementById('score-display'),
+  msg: document.getElementById('msg'),
+  flash: document.getElementById('damage-flash'),
+  btnStart: document.getElementById('btn-start'),
+  btnResume: document.getElementById('btn-resume'),
+  btnPause: document.getElementById('btn-pause'),
+  btnMute: document.getElementById('btn-mute'),
+  btnRestart: document.getElementById('btn-restart'),
+  btnRestartPause: document.getElementById('btn-restart-pause'),
+  fills: {
+    fitness: document.getElementById('fill-fitness'),
+    savings: document.getElementById('fill-savings'),
+    sleep: document.getElementById('fill-sleep')
+  },
+  vals: {
+    fitness: document.getElementById('val-fitness'),
+    savings: document.getElementById('val-sleep'),
+    sleep: document.getElementById('val-sleep')
+  }
+};
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('hidden');
+}
+
+function updateHealthUI() {
+  crystals.forEach((c, i) => {
+    const pct = Math.max(0, Math.min(100, (c.health / c.maxHealth) * 100));
+    const fill = document.getElementById(c.fillId);
+    const val = document.getElementById(c.valId);
+    if (fill) fill.style.width = pct + '%';
+    if (val) val.textContent = Math.ceil(c.health);
+    if (pct <= 20) fill.style.filter = 'drop-shadow(0 0 6px var(--red))';
+    else fill.style.filter = 'none';
+  });
+}
+
+function setMessage(text, color = 0x00ff88, duration = 2.5) {
+  const msg = els.msg;
+  msg.textContent = text;
+  msg.style.color = new THREE.Color(color).getStyle();
+  msg.style.textShadow = `0 0 24px ${new THREE.Color(color).getStyle()}`;
+  msg.classList.add('visible');
+  setTimeout(() => msg.classList.remove('visible'), duration * 1000);
+}
+
+function flashScreen(colorHex = 0xff0000, opacity = 0.45) {
+  els.flash.style.background = `rgba(${colorHex >> 16 & 255},${colorHex >> 8 & 255},${colorHex & 255},${opacity})`;
+  setTimeout(() => { els.flash.style.background = 'rgba(255, 0, 0, 0)'; }, 180);
+}
+
+// ============================================================
+// ENTITY FACTORIES
+// ============================================================
+const projectileGeo = new THREE.SphereGeometry(0.13, 8, 8);
+const projectileMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+function createProjectileMesh() {
+  const m = new THREE.Mesh(projectileGeo, projectileMat);
+  scene.add(m);
+  return m;
+}
+
+function spawnProjectile(targetWorld) {
+  AUDIO.play('shoot');
+  const start = new THREE.Vector3(0, 1.15, 0);
+  const dir = new THREE.Vector3().subVectors(targetWorld, start).normalize();
+  const vel = dir.multiplyScalar(24);
+  const mesh = createProjectileMesh();
+  mesh.position.copy(start);
+  state.projectiles.push({
+    mesh,
+    position: start.clone(),
+    velocity: vel,
+    life: 0,
+    maxLife: 2.6
+  });
+}
+
+function createEnemyMesh(type) {
+  const mat = new THREE.MeshStandardMaterial({ color: type.color, emissive: type.color, emissiveIntensity: 0.8, roughness: 0.3 });
+  if (type.shape === 'phone') {
+    const group = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.05, 0.35), mat);
+    const screen = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.72, 0.36), new THREE.MeshBasicMaterial({ color: 0x111111 }));
+    screen.position.set(0, 0.05, 0.18);
+    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.25, 8), new THREE.MeshStandardMaterial({ color: 0x444444 }));
+    antenna.position.y = 0.65;
+    group.add(body, screen, antenna);
+    return group;
+  }
+  if (type.shape === 'donut') {
+    return new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.16, 14, 28), mat);
+  }
+  // button
+  const group = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.45, 0.85), mat);
+  const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.42, 14), new THREE.MeshStandardMaterial({ color: 0xaa0000 }));
+  btn.position.y = 0.43;
+  group.add(base, btn);
+  return group;
+}
+
+function spawnEnemy() {
+  const type = enemyTypes[Math.floor(Math.random() * enemyTypes.length)];
+  const hp = Math.floor(type.baseHp + state.wave * 1.8);
+  const speed = type.baseSpeed + state.wave * 0.15;
+
+  // target a random crystal so damage is spread
+  const targetCrystal = crystals[Math.floor(Math.random() * crystals.length)];
+
+  // spawn at random point on outer ring
+  const angle = Math.random() * Math.PI * 2;
+  const startX = Math.cos(angle) * 11;
+  const startZ = Math.sin(angle) * 11;
+
+  const mesh = createEnemyMesh(type);
+  mesh.position.set(startX, 0.55, startZ);
+  scene.add(mesh);
+
+  const label = document.createElement('div');
+  label.className = 'world-label';
+  label.textContent = type.label;
+  label.style.borderColor = `rgba(${type.color >> 16 & 255},${type.color >> 8 & 255},${type.color & 255},0.55)`;
+  document.getElementById('ui-layer').appendChild(label);
+
+  const enemy = {
+    mesh,
+    type,
+    hp,
+    maxHp: hp,
+    damage: type.damage,
+    scoreValue: type.score,
+    speed,
+    targetCrystal,
+    label,
+    dead: false
+  };
+  state.enemies.push(enemy);
+}
+
+// ============================================================
+// PARTICLES & EFFECTS
+// ============================================================
+function spawnParticles(position, color, count, speed = 4) {
+  for (let i = 0; i < count; i++) {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.09, 5, 5),
+      new THREE.MeshBasicMaterial({ color })
+    );
+    mesh.position.copy(position);
+    scene.add(mesh);
+    state.particles.push({
+      mesh,
+      position: position.clone(),
+      velocity: new THREE.Vector3(
+        (Math.random() - 0.5) * speed,
+        (Math.random() - 0.5) * speed,
+        (Math.random() - 0.5) * speed
+      ),
+      life: 0,
+      maxLife: 0.45 + Math.random() * 0.35
+    });
+  }
+}
+
+function spawnConfetti() {
+  AUDIO.play('confetti');
+  const colors = [0x00ff88, 0x00ccff, 0xff00ff, 0xffcc00, 0xffffff];
+  for (let i = 0; i < 45; i++) {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.18, 0.18, 0.02),
+      new THREE.MeshBasicMaterial({ color: colors[Math.floor(Math.random() * colors.length)] })
+    );
+    mesh.position.set(0, 0.6, 0);
+    scene.add(mesh);
+    const ang = Math.random() * Math.PI * 2;
+    const spd = 4 + Math.random() * 6;
+    state.particles.push({
+      mesh,
+      position: new THREE.Vector3(0, 0.6, 0),
+      velocity: new THREE.Vector3(Math.cos(ang) * spd, 4 + Math.random() * 5, Math.sin(ang) * spd),
+      life: 0,
+      maxLife: 1.2 + Math.random() * 0.8
+    });
+  }
+}
+
+// ============================================================
+// WAVE MANAGEMENT
+// ============================================================
+function startWave() {
+  state.wave++;
+  state.waveActive = true;
+  state.waveClearTimer = 0;
+  state.enemiesToSpawn = 3 + state.wave * 2;
+  state.enemiesSpawned = 0;
+  state.spawnTimer = 0;
+  state.spawnInterval = Math.max(0.55, 1.5 - state.wave * 0.09);
+  els.wave.textContent = `Wave: ${state.wave}`;
+  AUDIO.play('wave');
+  setMessage(`WAVE ${state.wave}`, 0x00ccff);
+}
+
+function endWave() {
+  state.waveActive = false;
+  state.waveClearTimer = 0;
+  setMessage(`WAVE ${state.wave} CLEARED`, 0x00ff88);
+}
+
+function checkWaveEnd() {
+  if (!state.waveActive) return;
+  if (state.enemiesSpawned >= state.enemiesToSpawn && state.enemies.length === 0) {
+    endWave();
+  }
+}
+
+function gameOver() {
+  state.gameOver = true;
+  state.waveActive = false;
+  AUDIO.play('gameover');
+  document.getElementById('final-score').textContent = `Final Score: ${state.score}`;
+  showScreen('gameover');
+}
+
+// ============================================================
+// INPUT
+// ============================================================
+const input = {
+  mouse: new THREE.Vector2(0, 0),
+  pointerDown: false,
+  justPointerDown: false,
+  keys: {},
+  spaceJustPressed: false,
+  escapeJustPressed: false
+};
+
+const canvasRect = canvas.getBoundingClientRect();
+
+function updateCanvasRect() {
+  canvasRect.left = canvas.getBoundingClientRect().left;
+  canvasRect.top = canvas.getBoundingClientRect().top;
+  canvasRect.width = canvas.width;
+  canvasRect.height = canvas.height;
+}
+
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  updateCanvasRect();
+});
+
+window.addEventListener('mousemove', (e) => {
+  input.mouse.x = ((e.clientX - canvasRect.left) / canvasRect.width) * 2 - 1;
+  input.mouse.y = -((e.clientY - canvasRect.top) / canvasRect.height) * 2 + 1;
+});
+
+window.addEventListener('pointerdown', (e) => {
+  input.pointerDown = true;
+  input.justPointerDown = true;
+  AUDIO.init();
+  AUDIO.resume();
+  // update mouse for touch too
+  input.mouse.x = ((e.clientX - canvasRect.left) / canvasRect.width) * 2 - 1;
+  input.mouse.y = -((e.clientY - canvasRect.top) / canvasRect.height) * 2 + 1;
+});
+
+window.addEventListener('pointerup', () => {
+  input.pointerDown = false;
+});
+
+window.addEventListener('keydown', (e) => {
+  input.keys[e.code] = true;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    input.spaceJustPressed = true;
+    AUDIO.init();
+    AUDIO.resume();
+  }
+  if (e.code === 'Escape') input.escapeJustPressed = true;
+});
+
+window.addEventListener('keyup', (e) => {
+  input.keys[e.code] = false;
+});
+
+// ============================================================
+// UI LABEL PROJECTION
+// ============================================================
+const projVector = new THREE.Vector3();
+
+function updateLabel(el, worldPos) {
+  projVector.copy(worldPos).project(camera);
+  // frustum cull: behind camera or outside screen
+  if (projVector.z < -1 || projVector.z > 1 || Math.abs(projVector.x) > 1.02 || Math.abs(projVector.y) > 1.02) {
+    el.style.display = 'none';
+    return;
+  }
+  const x = (projVector.x * 0.5 + 0.5) * canvasRect.width + canvasRect.left;
+  const y = (-(projVector.y * 0.5 - 0.5) * canvasRect.height + canvasRect.top);
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.display = 'block';
+}
+
+// ============================================================
+// MAIN UPDATE LOOP
+// ============================================================
+let lastTime = performance.now();
+let animId;
+
+function updateGame(dt) {
+  if (state.paused || state.gameOver) return;
+
+  const time = performance.now() * 0.001;
+
+  // ----- Wave / spawning -----
+  if (state.waveActive) {
+    state.spawnTimer += dt;
+    if (state.spawnTimer >= state.spawnInterval && state.enemiesSpawned < state.enemiesToSpawn) {
+      spawnEnemy();
+      state.spawnTimer = 0;
+    }
+    checkWaveEnd();
+  } else {
+    state.waveClearTimer += dt;
+    if (state.waveClearTimer >= state.waveClearDelay) {
+      startWave();
+    }
+  }
+
+  // ----- Turret aim toward ground plane under cursor -----
+  raycaster.setFromCamera(input.mouse, camera);
+  const target = new THREE.Vector3();
+  const hit = raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), target);
+  if (hit && target.distanceTo(camera.position) > 0.5) {
+    const angle = Math.atan2(target.x - turret.position.x, target.z - turret.position.z);
+    turret.rotation.y = angle;
+  }
+
+  // ----- Enemies -----
+  for (let i = state.enemies.length - 1; i >= 0; i--) {
+    const e = state.enemies[i];
+    if (e.dead) continue;
+
+    // move toward target crystal
+    const cPos = e.targetCrystal.group.position;
+    const dir = new THREE.Vector3().subVectors(cPos, e.mesh.position).normalize();
+    e.mesh.position.x += dir.x * e.speed * dt;
+    e.mesh.position.z += dir.z * e.speed * dt;
+    e.mesh.position.y = 0.55 + Math.sin(time * 6 + i) * 0.08;
+
+    // rotate mesh (works for group and mesh)
+    e.mesh.rotation.y += dt * 3;
+    if (e.type.shape === 'donut') e.mesh.rotation.x += dt * 4;
+
+    updateLabel(e.label, new THREE.Vector3(e.mesh.position.x, e.mesh.position.y + 1.1, e.mesh.position.z));
+
+    // crystal collision
+    const distToCrystal = e.mesh.position.distanceTo(cPos);
+    if (distToCrystal < 1.35) {
+      const c = e.targetCrystal;
+      c.health -= e.damage;
+      AUDIO.play('crystal');
+      flashScreen();
+      updateHealthUI();
+      spawnParticles(e.mesh.position.clone(), c.data.color, 8, 3);
+      e.dead = true;
+      scene.remove(e.mesh);
+      e.label.remove();
+      state.enemies.splice(i, 1);
+
+      // check game over: ALL crystals destroyed
+      if (crystals.every(cr => cr.health <= 0)) {
+        gameOver();
+      }
+      continue;
+    }
+  }
+
+  // ----- Projectiles -----
+  for (let i = state.projectiles.length - 1; i >= 0; i--) {
+    const p = state.projectiles[i];
+    p.position.x += p.velocity.x * dt;
+    p.position.y += p.velocity.y * dt;
+    p.position.z += p.velocity.z * dt;
+    p.mesh.position.copy(p.position);
+    p.life += dt;
+
+    let removed = false;
+
+    // enemy collision
+    for (let j = state.enemies.length - 1; j >= 0; j--) {
+      const e = state.enemies[j];
+      if (e.dead) continue;
+      if (p.position.distanceTo(e.mesh.position) < 0.85) {
+        e.hp -= 12;
+        // flash enemy white briefly
+        e.mesh.traverse(child => { if (child.isMesh) child.material.emissive.setHex(0xffffff); });
+        setTimeout(() => {
+          e.mesh.traverse(child => { if (child.isMesh) child.material.emissive.setHex(e.type.color); });
+        }, 120);
+
+        if (e.hp <= 0) {
+          e.dead = true;
+          state.score += e.scoreValue;
+          els.score.textContent = `Score: ${state.score}`;
+          AUDIO.play('explode');
+          spawnParticles(e.mesh.position.clone(), e.type.color, 10, 5);
+          scene.remove(e.mesh);
+          e.label.remove();
+          state.enemies.splice(j, 1);
+        }
+        removed = true;
+        break;
+      }
+    }
+
+    if (removed || p.life > p.maxLife || p.position.length() > 35) {
+      scene.remove(p.mesh);
+      state.projectiles.splice(i, 1);
+    }
+  }
+
+  // ----- Particles -----
+  for (let i = state.particles.length - 1; i >= 0; i--) {
+    const p = state.particles[i];
+    p.position.x += p.velocity.x * dt;
+    p.position.y += p.velocity.y * dt;
+    p.position.z += p.velocity.z * dt;
+    p.velocity.y -= 12 * dt; // light gravity
+    p.mesh.position.copy(p.position);
+    const s = 1 - p.life / p.maxLife;
+    p.mesh.scale.set(s, s, s);
+    p.life += dt;
+    if (p.life >= p.maxLife) {
+      scene.remove(p.mesh);
+      state.particles.splice(i, 1);
+    }
+  }
+
+  // ----- Crystal pulse animation -----
+  crystals.forEach(c => {
+    const pulse = 1 + Math.sin(time * 4 + crystals.indexOf(c)) * 0.15;
+    c.mesh.scale.set(pulse, pulse, pulse);
+    c.light.intensity = 2 + Math.sin(time * 5) * 1;
+  });
+
+  // turret bob
+  turret.position.y = 0.5 + Math.sin(time * 3) * 0.04;
+  neonLight.intensity = 1.5 + Math.sin(time * 4) * 0.5;
+  neonLight.color.setHSL((time * 0.1) % 1, 1, 0.5);
+
+  // HUD wave message handled by CSS class timing
+}
+
+const raycaster = new THREE.Raycaster();
+
+function animate(now) {
+  animId = requestAnimationFrame(animate);
+
+  const dt = Math.min((now - lastTime) / 1000, 0.1);
+  lastTime = now;
+
+  if (!state.paused && !state.gameOver) {
+    updateGame(dt);
+  }
+
+  renderer.render(scene, camera);
+}
+
+// ============================================================
+// UI INTERACTION
+// ============================================================
+function handleShoot() {
+  if (state.paused || state.gameOver || !state.waveActive) return;
+  raycaster.setFromCamera(input.mouse, camera);
+  const target = new THREE.Vector3();
+  if (raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), target)) {
+    spawnProjectile(target);
+  }
+}
+
+els.btnStart.addEventListener('click', () => {
+  AUDIO.init();
+  AUDIO.resume();
+  state.wave = 0;
+  state.score = 0;
+  state.gameOver = false;
+  state.paused = false;
+  state.enemies.forEach(e => { scene.remove(e.mesh); e.label.remove(); });
+  state.projectiles.forEach(p => scene.remove(p.mesh));
+  state.particles.forEach(p => scene.remove(p.mesh));
+  state.enemies = []; state.projectiles = []; state.particles = [];
+  crystals.forEach(c => { c.health = 100; });
+  updateHealthUI();
+  els.score.textContent = 'Score: 0';
+  showScreen('hud');
+  startWave();
+});
+
+els.btnPause.addEventListener('click', () => {
+  if (state.gameOver) return;
+  state.paused = true;
+  showScreen('pause-screen');
+});
+
+els.btnResume.addEventListener('click', () => {
+  state.paused = false;
+  lastTime = performance.now(); // prevent dt spike
+  showScreen('hud');
+});
+
+els.btnRestartPause.addEventListener('click', () => {
+  state.wave = 0;
+  state.score = 0;
+  state.gameOver = false;
+  state.paused = false;
+  state.enemies.forEach(e => { scene.remove(e.mesh); e.label.remove(); });
+  state.projectiles.forEach(p => scene.remove(p.mesh));
+  state.particles.forEach(p => scene.remove(p.mesh));
+  state.enemies = []; state.projectiles = []; state.particles = [];
+  crystals.forEach(c => { c.health = 100; });
+  updateHealthUI();
+  els.score.textContent = 'Score: 0';
+  showScreen('hud');
+  startWave();
+});
+
+els.btnRestart.addEventListener('click', () => {
+  state.wave = 0;
+  state.score = 0;
+  state.gameOver = false;
+  state.paused = false;
+  state.enemies.forEach(e => { scene.remove(e.mesh); e.label.remove(); });
+  state.projectiles.forEach(p => scene.remove(p.mesh));
+  state.particles.forEach(p => scene.remove(p.mesh));
+  state.enemies = []; state.projectiles = []; state.particles = [];
+  crystals.forEach(c => { c.health = 100; });
+  updateHealthUI();
+  els.score.textContent = 'Score: 0';
+  showScreen('hud');
+  startWave();
+});
+
+els.btnMute.addEventListener('click', () => {
+  AUDIO.enabled = !AUDIO.enabled;
+  els.btnMute.textContent = AUDIO.enabled ? 'Sound: On' : 'Sound: Off';
+  els.btnMute.className = AUDIO.enabled ? 'secondary' : 'secondary danger';
+});
+
+// ============================================================
+// INPUT POLLING (shoot & pause)
+// ============================================================
+function pollInput() {
+  if (input.justPointerDown && !state.paused && !state.gameOver && state.waveActive) {
+    handleShoot();
+  }
+  input.justPointerDown = false;
+
+  if (input.spaceJustPressed && !state.paused && !state.gameOver && state.waveActive) {
+    handleShoot();
+  }
+  input.spaceJustPressed = false;
+
+  if (input.escapeJustPressed) {
+    if (state.paused) {
+      state.paused = false;
+      lastTime = performance.now();
+      showScreen('hud');
+    } else if (!state.gameOver && state.waveActive) {
+      state.paused = true;
+      showScreen('pause-screen');
+    }
+    input.escapeJustPressed = false;
+  }
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+updateCanvasRect();
+showScreen('start-screen');
+lastTime = performance.now();
+animate(lastTime);
+
+// Input polling runs every frame inside RAF
+const originalAnimate = animate;
+// We wrap polling into the existing loop by calling it at the start of animate
+// (kept simple: pollInput is invoked below inside the loop via closure)
+function animLoop(now) {
+  pollInput();
+  animate(now);
+}
+// Replace the RAF loop to include polling
+cancelAnimationFrame(animId);
+lastTime = performance.now();
+animId = requestAnimationFrame(animLoop);
+
+</script>
+</body>
+</html>

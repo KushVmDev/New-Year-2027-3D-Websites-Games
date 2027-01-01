@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="Welcome 2027. A little golden light, a fresh beginning, and warm wishes for the year ahead.">
+  <title>Happy New Year 2027 — A New Beginning</title>
+
+  <style>
+    :root {
+      --night: #080f20;
+      --navy: #101d35;
+      --gold: #e9c98c;
+      --gold-light: #f9e8c1;
+      --muted: #a5aec0;
+      --white: #fffaf0;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--night);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--white);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% 75%, rgba(39, 67, 100, .35), transparent 55%),
+        linear-gradient(180deg, #080e1d 0%, #111e36 57%, #111b2b 100%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(50px, env(safe-area-inset-top))
+        22px
+        max(28px, env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+
+    /* Atmospheric horizon lighting */
+    .scene::before {
+      content: "";
+      position: absolute;
+      z-index: -3;
+      width: min(1000px, 120vw);
+      height: 500px;
+      left: 50%;
+      bottom: -320px;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        ellipse,
+        rgba(219, 169, 104, .24) 0%,
+        rgba(117, 139, 168, .12) 35%,
+        transparent 72%
+      );
+      filter: blur(30px);
+      pointer-events: none;
+    }
+
+    .sky-glow {
+      position: absolute;
+      z-index: -4;
+      width: 700px;
+      height: 700px;
+      top: -440px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(53, 77, 121, .22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #fff3d9;
+      opacity: .55;
+      box-shadow: 0 0 7px rgba(255, 235, 190, .5);
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    .star:nth-child(3n) {
+      width: 1px;
+      height: 1px;
+      animation-duration: 6s;
+    }
+
+    .star:nth-child(4n) {
+      animation-delay: -2s;
+    }
+
+    @keyframes twinkle {
+      from { opacity: .2; transform: scale(.8); }
+      to { opacity: .85; transform: scale(1.3); }
+    }
+
+    .moon {
+      position: absolute;
+      z-index: -2;
+      top: 10%;
+      right: 12%;
+      width: clamp(45px, 7vw, 75px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff3d4, #d8c5a2);
+      box-shadow:
+        0 0 35px rgba(255, 223, 174, .16),
+        0 0 100px rgba(255, 223, 174, .08);
+      opacity: .82;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 15px;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #101b30;
+    }
+
+    /* Distant architectural silhouette */
+    .city {
+      position: absolute;
+      z-index: -1;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .city::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: linear-gradient(180deg, #111e30, #080e19);
+    }
+
+    .building {
+      position: absolute;
+      bottom: 42px;
+      background: linear-gradient(180deg, #18253a, #0b1321);
+      border-top: 1px solid rgba(204, 187, 151, .13);
+    }
+
+    .building::after {
+      content: "";
+      position: absolute;
+      inset: 12px 8px;
+      background-image: radial-gradient(
+        circle,
+        rgba(225, 191, 124, .4) 1px,
+        transparent 1.8px
+      );
+      background-size: 14px 17px;
+      opacity: .55;
+    }
+
+    .b1 { left: 2%; width: 9%; height: 70px; }
+    .b2 { left: 12%; width: 7%; height: 105px; }
+    .b3 { left: 21%; width: 11%; height: 65px; }
+    .b4 { left: 34%; width: 7%; height: 90px; }
+    .b5 { right: 32%; width: 9%; height: 65px; }
+    .b6 { right: 22%; width: 8%; height: 100px; }
+    .b7 { right: 12%; width: 11%; height: 76px; }
+    .b8 { right: 2%; width: 8%; height: 115px; }
+
+    .tower {
+      position: absolute;
+      left: 49%;
+      bottom: 42px;
+      width: 2px;
+      height: 125px;
+      background: rgba(200, 182, 146, .25);
+    }
+
+    .tower::before {
+      content: "";
+      position: absolute;
+      top: -22px;
+      left: -3px;
+      width: 8px;
+      height: 22px;
+      border-radius: 50% 50% 0 0;
+      background: #bd9c68;
+      opacity: .7;
+    }
+
+    .tower::after {
+      content: "";
+      position: absolute;
+      top: -32px;
+      left: -1px;
+      height: 12px;
+      border-left: 1px solid #d9bc87;
+    }
+
+    .horizon {
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      right: 0;
+      bottom: 48px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(228, 192, 139, .16),
+        rgba(228, 192, 139, .38),
+        rgba(228, 192, 139, .16),
+        transparent
+      );
+      box-shadow: 0 0 35px rgba(222, 179, 116, .15);
+    }
+
+    /* Main composition */
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      padding: 30px 0;
+      animation: appear 1.3s var(--ease) both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 28px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      opacity: .7;
+    }
+
+    .eyebrow::after {
+      transform: rotate(180deg);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--white);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(43px, 7.5vw, 84px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+      text-shadow: 0 4px 35px rgba(0, 0, 0, .2);
+    }
+
+    h1 span {
+      display: block;
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: .87em;
+      margin-top: 3px;
+    }
+
+    .year {
+      position: relative;
+      display: inline-block;
+      margin: 14px 0 13px;
+      font-family: var(--serif);
+      font-size: clamp(86px, 17vw, 165px);
+      font-weight: 400;
+      letter-spacing: .055em;
+      line-height: .95;
+      color: transparent;
+      background: linear-gradient(
+        180deg,
+        #fff7e6 0%,
+        #e9d1a1 35%,
+        #bb9256 70%,
+        #f4dfb7 100%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      filter: drop-shadow(0 8px 35px rgba(215, 174, 109, .14));
+    }
+
+    .year::after {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: -9px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(235, 204, 153, .55),
+        transparent
+      );
+    }
+
+    .recipient {
+      margin: 27px 0 0;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: clamp(20px, 3vw, 27px);
+      font-style: italic;
+      letter-spacing: .02em;
+    }
+
+    .message {
+      max-width: 490px;
+      margin: 15px auto 0;
+      color: #c2c9d4;
+      font-family: var(--serif);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.85;
+      font-weight: 400;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 30px auto 25px;
+    }
+
+    .divider span {
+      display: block;
+      width: 50px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(221, 186, 127, .5));
+    }
+
+    .divider span:last-child {
+      transform: rotate(180deg);
+    }
+
+    .divider i {
+      width: 5px;
+      height: 5px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* Countdown */
+    .countdown-wrap {
+      margin: 0 auto;
+      max-width: 410px;
+    }
+
+    .countdown-label {
+      margin: 0 0 16px;
+      color: #9ea9ba;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(8px, 3vw, 24px);
+    }
+
+    .time-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .time-value {
+      color: #f1dfbf;
+      font-family: var(--serif);
+      font-size: clamp(27px, 5vw, 38px);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .time-name {
+      margin-top: 9px;
+      color: #8996aa;
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .countdown.complete {
+      display: block;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .countdown.complete .time-unit {
+      display: none;
+    }
+
+    /* Celebration button */
+    .celebrate-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 202px;
+      min-height: 53px;
+      margin-top: 35px;
+      padding: 0 29px;
+      border: 1px solid rgba(238, 208, 157, .65);
+      border-radius: 2px;
+      color: #171c27;
+      background: linear-gradient(135deg, #f3dfb9, #cba875);
+      box-shadow:
+        0 5px 25px rgba(0, 0, 0, .2),
+        0 0 35px rgba(213, 174, 112, .09);
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      transition:
+        transform .3s var(--ease),
+        box-shadow .3s ease,
+        background .3s ease;
+    }
+
+    .celebrate-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #fff0d0, #dfbd89);
+      box-shadow: 0 9px 32px rgba(210, 172, 111, .22);
+    }
+
+    .celebrate-btn:active {
+      transform: translateY(0) scale(.98);
+    }
+
+    .celebrate-btn:focus-visible {
+      outline: 2px solid #fff4d8;
+      outline-offset: 5px;
+    }
+
+    .btn-star {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: 25px;
+      text-align: center;
+      color: rgba(188, 197, 210, .55);
+      font-family: var(--serif);
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: .06em;
+    }
+
+    .footer strong {
+      color: rgba(232, 202, 151, .75);
+      font-weight: 400;
+    }
+
+    /* Fireworks canvas */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .celebrate-btn.celebrated {
+      box-shadow: 0 0 35px rgba(235, 202, 146, .28);
+    }
+
+    .celebrate-btn.celebrated .btn-star {
+      animation: sparkle .6s ease-in-out;
+    }
+
+    @keyframes sparkle {
+      50% { transform: rotate(90deg) scale(1.5); }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 600px) {
+      .scene {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .content {
+        padding: 30px 0 15px;
+      }
+
+      .eyebrow {
+        margin-bottom: 25px;
+        font-size: 9px;
+      }
+
+      .moon {
+        top: 7%;
+        right: 7%;
+      }
+
+      .message {
+        max-width: 340px;
+      }
+
+      .divider {
+        margin: 24px auto 21px;
+      }
+
+      .celebrate-btn {
+        margin-top: 28px;
+      }
+
+      .city {
+        height: 100px;
+      }
+
+      .building {
+        bottom: 32px;
+      }
+
+      .horizon {
+        bottom: 37px;
+      }
+
+      .footer {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .scene {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .eyebrow {
+        letter-spacing: .2em;
+      }
+
+      .countdown {
+        gap: 5px;
+      }
+
+      .time-name {
+        font-size: 8px;
+        letter-spacing: .1em;
+      }
+
+      .message {
+        font-size: 14px;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .content {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .star {
+        animation: none;
+      }
+
+      .content {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="scene">
+    <div class="sky-glow" aria-hidden="true"></div>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+
+    <div class="city" aria-hidden="true">
+      <div class="building b1"></div>
+      <div class="building b2"></div>
+      <div class="building b3"></div>
+      <div class="building b4"></div>
+      <div class="building b5"></div>
+      <div class="building b6"></div>
+      <div class="building b7"></div>
+      <div class="building b8"></div>
+      <div class="tower"></div>
+    </div>
+
+    <div class="horizon" aria-hidden="true"></div>
+
+    <canvas
+      id="fireworks"
+      aria-hidden="true"
+    ></canvas>
+
+    <section class="content" aria-labelledby="main-heading">
+      <div class="eyebrow">A new chapter begins · 01.01.2027</div>
+
+      <h1 id="main-heading">
+        Happy New
+        <span>Year</span>
+      </h1>
+
+      <div class="year" aria-label="2027">2027</div>
+
+      <!-- CUSTOMIZE THE RECIPIENT:
+           Change the recipientName constant in the JavaScript below.
+           For example: const recipientName = "Alex";
+      -->
+      <p class="recipient" id="recipient">To someone wonderful</p>
+
+      <p class="message">
+        May this new year bring you quiet moments of happiness,
+        beautiful surprises, meaningful beginnings, and countless
+        reasons to be grateful. Here's to everything wonderful
+        that is waiting ahead.
+      </p>
+
+      <div class="divider" aria-hidden="true">
+        <span></span>
+        <i></i>
+        <span></span>
+      </div>
+
+      <div class="countdown-wrap">
+        <p class="countdown-label">Until another beautiful beginning</p>
+
+        <div
+          class="countdown"
+          id="countdown"
+          role="timer"
+          aria-label="Countdown until January 1, 2028"
+          aria-live="off"
+        >
+          <div class="time-unit">
+            <span class="time-value" id="days">365</span>
+            <span class="time-name">Days</span>
+          </div>
+
+          <div class="time-unit">
+            <span class="time-value" id="hours">00</span>
+            <span class="time-name">Hours</span>
+          </div>
+
+          <div class="time-unit">
+            <span class="time-value" id="minutes">00</span>
+            <span class="time-name">Minutes</span>
+          </div>
+
+          <div class="time-unit">
+            <span class="time-value" id="seconds">00</span>
+            <span class="time-name">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="celebrate-btn"
+        id="celebrateBtn"
+        type="button"
+        aria-label="Celebrate the new year with fireworks"
+      >
+        <span class="btn-star" aria-hidden="true">✧</span>
+        Celebrate
+        <span class="btn-star" aria-hidden="true">✧</span>
+      </button>
+    </section>
+
+    <footer class="footer">
+      Here's to new memories, <strong>new dreams</strong> & beautiful days ahead.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================
+         PERSONALIZATION
+         Edit this one constant to change the name.
+         ========================================= */
+
+      const recipientName = "To someone wonderful";
+
+      const recipientElement = document.getElementById("recipient");
+      recipientElement.textContent = recipientName;
+
+      /* =========================================
+         ACCESSIBILITY & ENVIRONMENT
+         ========================================= */
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      /* =========================================
+         STAR FIELD
+         ========================================= */
+
+      const starsContainer = document.getElementById("stars");
+
+      if (!reducedMotion.matches) {
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < 85; i++) {
+          const star = document.createElement("span");
+          star.className = "star";
+
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.top = `${Math.random() * 83}%`;
+          star.style.animationDelay = `${Math.random() * -6}s`;
+
+          fragment.appendChild(star);
+        }
+
+        starsContainer.appendChild(fragment);
+      } else {
+        for (let i = 0; i < 85; i++) {
+          const star = document.createElement("span");
+          star.className = "star";
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.top = `${Math.random() * 83}%`;
+          star.style.animation = "none";
+          starsContainer.appendChild(star);
+        }
+      }
+
+      /* =========================================
+         COUNTDOWN
+         Target: January 1, 2028, local time.
+         ========================================= */
+
+      const countdown = document.getElementById("countdown");
+
+      const timeElements = {
+        days: document.getElementById("days"),
+        hours: document.getElementById("hours"),
+        minutes: document.getElementById("minutes"),
+        seconds: document.getElementById("seconds")
+      };
+
+      const targetDate = new Date(2028, 0, 1, 0, 0, 0, 0).getTime();
+
+      const pad = value => String(value).padStart(2, "0");
+
+      function updateCountdown() {
+        const now = Date.now();
+        const remaining = targetDate - now;
+
+        if (remaining <= 0) {
+          countdown.classList.add("complete");
+          countdown.textContent = "A new year is here. Make it wonderful!";
+          countdown.setAttribute("aria-label", "Happy New Year 2028");
+          clearInterval(countdownInterval);
+          return;
+        }
+
+        const totalSeconds = Math.floor(remaining / 1000);
+
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        timeElements.days.textContent = days;
+        timeElements.hours.textContent = pad(hours);
+        timeElements.minutes.textContent = pad(minutes);
+        timeElements.seconds.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+
+      const countdownInterval = setInterval(updateCountdown, 1000);
+
+      /* =========================================
+         FIREWORKS ENGINE
+         Lightweight canvas particle system.
+         ========================================= */
+
+      const canvas = document.getElementById("fireworks");
+      const ctx = canvas.getContext
+        ? canvas.getContext("2d")
+        : null;
+
+      const celebrateBtn = document.getElementById("celebrateBtn");
+
+      if (!ctx) {
+        celebrateBtn.addEventListener("click", () => {
+          celebrateBtn.classList.add("celebrated");
+          window.setTimeout(() => {
+            celebrateBtn.classList.remove("celebrated");
+          }, 800);
+        });
+
+        return;
+      }
+
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+
+      let particles = [];
+      let animationFrame = null;
+      let celebrationTimeout = null;
+      let animationRunning = false;
+
+      const colors = [
+        "#f5d9a4",
+        "#e7b96e",
+        "#fff0cf",
+        "#d8e5f7",
+        "#b5c8e5",
+        "#e8c8a2"
+      ];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        // Limit pixel ratio to prevent oversized mobile canvases.
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      resizeCanvas();
+
+      window.addEventListener("resize", resizeCanvas, {
+        passive: true
+      });
+
+      class Particle {
+        constructor(x, y, angle, speed, color, size) {
+          this.x = x;
+          this.y = y;
+          this.vx = Math.cos(angle) * speed;
+          this.vy = Math.sin(angle) * speed;
+
+          this.alpha = 1;
+          this.decay = 0.012 + Math.random() * 0.012;
+
+          this.gravity = 0.035;
+          this.friction = 0.984;
+
+          this.color = color;
+          this.size = size;
+        }
+
+        update() {
+          this.vx *= this.friction;
+          this.vy *= this.friction;
+
+          this.vy += this.gravity;
+
+          this.x += this.vx;
+          this.y += this.vy;
+
+          this.alpha -= this.decay;
+        }
+
+        draw() {
+          if (this.alpha <= 0) return;
+
+          ctx.globalAlpha = Math.max(0, this.alpha);
+
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+
+          // Short, subtle glowing trail.
+          ctx.globalAlpha = Math.max(0, this.alpha * 0.22);
+          ctx.beginPath();
+          ctx.arc(
+            this.x - this.vx * 2,
+            this.y - this.vy * 2,
+            this.size * 1.8,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      }
+
+      function createBurst(x, y, count = 65) {
+        const color = colors[
+          Math.floor(Math.random() * colors.length)
+        ];
+
+        const speed = 1.2 + Math.random() * 2.4;
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count;
+          const variation = speed * (0.55 + Math.random() * 0.65);
+
+          particles.push(
+            new Particle(
+              x,
+              y,
+              angle,
+              variation,
+              color,
+              1 + Math.random() * 1.3
+            )
+          );
+        }
+      }
+
+      function render() {
+        if (!animationRunning) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        particles = particles.filter(particle => {
+          particle.update();
+          particle.draw();
+
+          return particle.alpha > 0;
+        });
+
+        ctx.globalAlpha = 1;
+
+        if (particles.length > 0) {
+          animationFrame = requestAnimationFrame(render);
+        } else {
+          stopAnimation();
+        }
+      }
+
+      function stopAnimation() {
+        animationRunning = false;
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        particles = [];
+        ctx.clearRect(0, 0, width, height);
+        ctx.globalAlpha = 1;
+      }
+
+      function startAnimation() {
+        if (animationRunning) return;
+
+        animationRunning = true;
+        animationFrame = requestAnimationFrame(render);
+      }
+
+      function celebrate() {
+        // Cancel the previous celebration before starting a new one.
+        stopAnimation();
+
+        if (celebrationTimeout !== null) {
+          clearTimeout(celebrationTimeout);
+          celebrationTimeout = null;
+        }
+
+        celebrateBtn.classList.add("celebrated");
+
+        celebrationTimeout = window.setTimeout(() => {
+          celebrateBtn.classList.remove("celebrated");
+          celebrationTimeout = null;
+        }, 900);
+
+        // Reduced-motion users receive a clear button response
+        // without moving particles or continuous visual effects.
+        if (reducedMotion.matches) {
+          return;
+        }
+
+        const locations = [
+          [width * 0.2, height * 0.25],
+          [width * 0.8, height * 0.23],
+          [width * 0.5, height * 0.32],
+          [width * 0.34, height * 0.48],
+          [width * 0.69, height * 0.43]
+        ];
+
+        // A restrained number of simultaneous particles.
+        locations.forEach(([x, y], index) => {
+          window.setTimeout(() => {
+            createBurst(x, y, 55);
+            startAnimation();
+          }, index * 260);
+        });
+
+        // A finite celebration duration.
+        window.setTimeout(() => {
+          if (particles.length > 0) {
+            // Let remaining particles fade naturally.
+            return;
+          }
+          stopAnimation();
+        }, 4000);
+      }
+
+      celebrateBtn.addEventListener("click", celebrate);
+
+      /* =========================================
+         CLEANUP
+         ========================================= */
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopAnimation();
+        }
+      });
+
+      window.addEventListener("pagehide", () => {
+        stopAnimation();
+
+        if (celebrationTimeout !== null) {
+          clearTimeout(celebrationTimeout);
+          celebrationTimeout = null;
+        }
+
+        clearInterval(countdownInterval);
+      });
+
+    })();
+  </script>
+</body>
+</html>
