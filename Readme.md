@@ -57,6 +57,19 @@ Depending on the project, you may find technologies such as:
 - WebGL
 - Python
 
+## Demos of the websites
+
+* 3D Website
+
+  <img src="Gemini-3.8-flash-medium-webpag.png" alt="Project diagram" width="500">
+
+  * 3D Game
+
+    <img src="Qwen4-Game.png" alt="Project diagram" width="500">
+
+  * Greeting Website
+ 
+       <img src="Copilot-greeting.png" alt="Project diagram" width="500">
 ## 🚀 Getting Started
 
 Clone this repository:
@@ -87,6 +100,53 @@ Have an interesting New Year 2027-themed website, 3D experience, or browser game
 4. Submit a Pull Request.
 
 Let's build something amazing together! 🚀
+## AI Development Credits
+
+This project was developed with assistance
+from multiple AI models.
+
+| Model | Contribution |
+|---|---|
+| Flux Klein 4B | README banner artwork |
+| GPT-6 | README Generation , Description and Websites and Game Creation |
+| DeepSeek |  Game Creator and Websites |
+| Qwen4 Max | Game Creator and Websites |
+| Copilot |  Game Creator and Websites |
+| Gemini 4| Game Creator and Websites |
+| Gemma 4 |  Game Creator and Websites |
+| Mistral 4 |  Game Creator and Websites |
+| Nemotron 3.5|  Game Creator and Websites |
+| Particle 1 |  Game Creator and Websites |
+
+Human development, testing and project upload
+integration by KushVmDev.
+
+- Python Debugging
+- HTML Bugs Detection in Code
+- Reviewing the Code
+
+##  Top 5 Best AI Generated Games 
+| Rank |Model | 
+|-|---|
+|1|Qwen4 Max | 
+|2|GPT-6 |
+|3|DeepSeek |   
+|4|Google Gemini Helium
+|5|Microsoft Copilot
+
+Note - This are been rated by **KushVmDev**
+
+## Install and Instructions
+
+1. Clone the Repo using Git 
+
+         https://github.com/KushVmDev/New-Year-2027-3D-Websites-Games.git
+
+2. Make Sure Python 🐍 is installed on your computer 💻
+
+3. Run the Serve.py using your Terminal
+
+         python run serve.py
 
 ## 📜 License
 
