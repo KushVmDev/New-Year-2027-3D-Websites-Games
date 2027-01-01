@@ -9,6 +9,8 @@
 
 [KushVmDev](https://github.com)
 
+## Project overview
+
 A collection of **AI-generated New Year 2027-themed 3D websites, interactive experiences, and games**, built with the help of powerful AI models.
 
 Explore creative digital worlds, immersive 3D environments, interactive animations, browser-based games, and experimental web experiences — all brought to life with AI.
