@@ -9,7 +9,7 @@
 
 [KushVmDev](https://github.com)
 
-## Project overview
+## Project overview 👁️
 
 A collection of **AI-generated New Year 2027-themed 3D websites, interactive experiences, and games**, built with the help of powerful AI models.
 
@@ -59,17 +59,17 @@ Depending on the project, you may find technologies such as:
 - WebGL
 - Python
 
-## Demos of the websites
+## Demos of the websites 🌐
 
-* 3D Website
+* 3D Website 🕸️
 
   <img src="Gemini-3.8-flash-medium-webpag.png" alt="Project diagram" width="500">
 
-  * 3D Game
+  * 3D Game 🎮
 
     <img src="Qwen4-Game.png" alt="Project diagram" width="500">
 
-  * Greeting Website
+  * Greeting Website 👋
  
        <img src="Copilot-greeting.png" alt="Project diagram" width="500">
 ## 🚀 Getting Started
@@ -102,14 +102,15 @@ Have an interesting New Year 2027-themed website, 3D experience, or browser game
 4. Submit a Pull Request.
 
 Let's build something amazing together! 🚀
-## AI Development Credits
 
-This project was developed with assistance
+## AI Development Credits 🤖
+
+This project was not made by one developer it was developed and coded 
 from multiple AI models.
 
 | Model | Contribution |
 |---|---|
-| Flux Klein 4B | README banner artwork |
+| Canva Cora AI | README banner artwork |
 | GPT-6 | README Generation , Description and Websites and Game Creation |
 | DeepSeek |  Game Creator and Websites |
 | Qwen4 Max | Game Creator and Websites |
@@ -123,18 +124,18 @@ from multiple AI models.
 Human development, testing and project upload
 integration by KushVmDev.
 
-- Python Debugging
-- HTML Bugs Detection in Code
-- Reviewing the Code
+- Python Debugging 🐍
+- HTML Bugs Detection in Code 🪲
+- Reviewing the Code 👁️
 
-##  Top 5 Best AI Generated Games 
+##  Top 5 Best AI Generated Games 😎🎮 
 | Rank |Model | 
 |-|---|
-|1|Qwen4 Max | 
-|2|GPT-6 |
-|3|DeepSeek |   
-|4|Google Gemini Helium
-|5|Microsoft Copilot
+|1|Qwen4 Max 👑| 
+|2|GPT-6 💻 |
+|3|DeepSeek 🐋|   
+|4|Google Gemini Helium ⭐ |
+|5|Microsoft Copilot 🎙️|
 
 Note - This are been rated by **KushVmDev**
 
