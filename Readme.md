@@ -1,6 +1,6 @@
 # 🎉 Happy New Year 2027 3D Websites & Games
 
-<img src="image.png" alt="Project diagram" width="500">
+<img src="Image.png" alt="Project diagram" width="500">
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff)](#)
 [![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white)](#)
